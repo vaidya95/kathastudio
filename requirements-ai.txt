@@ -1,0 +1,2 @@
+# Optional CPU backend for Windows x64. Install with README's CPU wheel index.
+llama-cpp-python==0.3.19
