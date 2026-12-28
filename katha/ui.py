@@ -13,6 +13,7 @@ from PySide6.QtWidgets import QDialog, QProgressDialog
 from .theme import stylesheet
 from .youtube import Planner
 from .director_ui import Director
+from .artwork_ui import ArtworkStudio
 
 
 def guarded(fn):
@@ -90,7 +91,7 @@ class Studio(QMainWindow):
         self.nav.addItems(["Dashboard", "My Projects", "Upload Story", "Story Editor",
                            "Characters", "Scenes", "Voice Studio", "Video Studio",
                            "YouTube Planner", "Story Director", "Settings"])
-        for index in range(4, 8):
+        for index in (6, 7):
             item = self.nav.item(index)
             item.setFlags(Qt.ItemFlag.NoItemFlags)
             item.setToolTip("Coming in a later phase")
@@ -140,20 +141,6 @@ class Studio(QMainWindow):
         self.stack.addWidget(group(row(QLabel("OCR language"), self.ocr_mode, None,
                                        button("Extract all pages", self.start_ocr, True)),
                                    self.editor, self.count))
-        self.planner = Planner(self.editor, self.language)
-        self.stack.addWidget(self.planner)
-        self.planner.changed.connect(self.changed)
-        self.director = Director(self)
-        self.stack.addWidget(self.director)
-        self.theme = QComboBox()
-        self.theme.addItems(["Light", "Dark"])
-        self.theme.setCurrentText(self.settings.value("theme", "Light"))
-        self.theme.currentTextChanged.connect(self.apply_theme)
-        path = QLabel(str(library.database.path.parent))
-        path.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
-        path.setWordWrap(True)
-        self.stack.addWidget(group(QLabel("Appearance"), self.theme, QLabel("Local workspace"),
-                                   path, QLabel("Local by default   •   Cloud requires approval"), None))
         self.progress = QProgressBar()
         self.progress.hide()
         body = group(row(brand, None, button("+  New project", self.create)),
@@ -164,6 +151,22 @@ class Studio(QMainWindow):
         self.setCentralWidget(body)
         self.editor.textChanged.connect(self.changed)
         self.language.currentTextChanged.connect(self.changed)
+        self.planner = Planner(self.editor, self.language)
+        self.planner.changed.connect(self.changed)
+        self.director = Director(self)
+        self.artwork = ArtworkStudio(self)
+        self.stack.addWidget(self.artwork)
+        self.stack.addWidget(self.planner)
+        self.stack.addWidget(self.director)
+        self.theme = QComboBox()
+        self.theme.addItems(["Light", "Dark"])
+        self.theme.setCurrentText(self.settings.value("theme", "Light"))
+        self.theme.currentTextChanged.connect(self.apply_theme)
+        path = QLabel(str(library.database.path.parent))
+        path.setTextInteractionFlags(Qt.TextInteractionFlag.TextSelectableByMouse)
+        path.setWordWrap(True)
+        self.stack.addWidget(group(QLabel("Appearance"), self.theme, QLabel("Local workspace"),
+                                   path, QLabel("Local by default   •   Cloud requires approval"), None))
         self.nav.currentRowChanged.connect(self.navigate)
         self.apply_theme()
         self.refresh()
@@ -176,7 +179,10 @@ class Studio(QMainWindow):
 
     def navigate(self, index):
         self.heading.setText(self.nav.item(index).text())
-        self.stack.setCurrentIndex({8: 4, 9: 5, 10: 6}.get(index, index))
+        self.stack.setCurrentIndex({4: 4, 5: 4, 8: 5, 9: 6, 10: 7}.get(index, index))
+        if index in (4, 5):
+            self.artwork.tabs.setCurrentIndex(index - 4)
+            self.artwork.refresh_scenes()
         if index == 9:
             self.director.refresh()
         if index == 8:
@@ -199,7 +205,7 @@ class Studio(QMainWindow):
         self.dirty = dirty
         active = self.project is not None
         for control in [self.language, self.save_button, self.nav.item(2), self.nav.item(3),
-                        self.nav.item(8), self.nav.item(9)]:
+                        self.nav.item(4), self.nav.item(5), self.nav.item(8), self.nav.item(9)]:
             if isinstance(control, QListWidgetItem):
                 control.setFlags((Qt.ItemFlag.ItemIsEnabled | Qt.ItemFlag.ItemIsSelectable)
                                  if active else Qt.ItemFlag.NoItemFlags)
@@ -222,6 +228,7 @@ class Studio(QMainWindow):
         self.project.story = self.editor.toPlainText()
         self.project.youtube = self.planner.draft()
         self.project.director = self.director.plan
+        self.project.artwork = self.artwork.plan
         self.project.language = self.language.currentText()
         self.library.save(self.project)
         self.mark(False)
@@ -267,6 +274,7 @@ class Studio(QMainWindow):
         self.editor.setPlainText(project.story)
         self.planner.restore(project.youtube, project.name)
         self.director.restore(project.director)
+        self.artwork.restore(project.artwork)
         self.render_pages(0)
         self.mark(False)
         self.refresh()

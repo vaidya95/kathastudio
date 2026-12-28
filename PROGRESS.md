@@ -1,5 +1,13 @@
 # Progress — 2026-12-26
 
+## Phase 4 — Initial art direction slice (2026-12-28)
+
+- Added project-persisted visual style guidance, reusable character appearance descriptions, storyboard-linked scene prompt overrides and prompt composition that repeats character/style guidance for consistency.
+- Enabled Characters and Scenes navigation. Scene prompt overrides are keyed to storyboard content, so reordering scenes does not shift them to another scene.
+- Validation: full suite passed 21 tests with 3 opt-in checks skipped; Windows smoke launch exited 0 and logged `studio_started`. The opt-in CPU model checks also passed 3/3 earlier today.
+- Limitation: this slice does not generate or import artwork. The user selected a local image model direction; no specific image model, runtime packages or image downloads have been approved or installed. No network or paid image calls were made.
+- Next: agree on the exact model and expected download/runtime footprint; then implement background CPU generation, image output persistence and regeneration before calling Phase 4 complete.
+
 ## Phase 3 — Story Director
 
 - Added local Qwen3 1.7B CPU planning, offline extraction, optional HTTPS provider with consent and price estimate, plan cache, editing, comparison, timing, title transfer and approval. Drafts persist separately from reusable generation results.

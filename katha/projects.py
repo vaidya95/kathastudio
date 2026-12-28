@@ -26,6 +26,7 @@ class Project:
     id: int | None = None
     youtube: dict = field(default_factory=dict)
     director: dict = field(default_factory=dict)
+    artwork: dict = field(default_factory=dict)
 
 
 def read_page(path):
@@ -66,8 +67,10 @@ class Library:
             """, (key,))]
             plan = db.execute("SELECT draft FROM youtube_plans WHERE project=?", (key,)).fetchone()
             director = db.execute("SELECT draft FROM story_plans WHERE project=?", (key,)).fetchone()
+            artwork = db.execute("SELECT draft FROM artwork_plans WHERE project=?", (key,)).fetchone()
             return Project(*row, pages, key, json.loads(plan[0]) if plan else {},
-                           json.loads(director[0]) if director else {})
+                           json.loads(director[0]) if director else {},
+                           json.loads(artwork[0]) if artwork else {})
 
     def save(self, project):
         fields = project.name.strip(), project.language, project.story
@@ -86,6 +89,8 @@ class Library:
                        (key, json.dumps(project.youtube, ensure_ascii=False)))
             db.execute("INSERT OR REPLACE INTO story_plans VALUES(?,?)",
                        (key, json.dumps(project.director, ensure_ascii=False)))
+            db.execute("INSERT OR REPLACE INTO artwork_plans VALUES(?,?)",
+                       (key, json.dumps(project.artwork, ensure_ascii=False)))
             for index, page in enumerate(project.pages):
                 if page.data is not None:
                     db.execute("INSERT OR IGNORE INTO images VALUES(?,?,?)",

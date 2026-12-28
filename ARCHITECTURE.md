@@ -28,6 +28,10 @@ story_plans holds the editable draft in the same SQLite transaction as project d
 
 For English the local model drafts the plan. For Marathi and Hindi the extractive planner prepares the text and the model selects visual direction from constrained choices for each scene. This mode protects against translation drift observed during CPU tests. The cloud provider requests full generation for all three languages.
 
+## Art direction
+
+artwork_plans stores style guidance, character appearance descriptions and scene prompt overrides in the same transaction as project edits. ArtworkStudio keeps this data separate from the approved storyboard. Scene prompt overrides are keyed by a fingerprint of the storyboard's spoken lines and visual prompt so reordering scenes does not move a prompt to a different scene. Prompt composition repeats the style and character descriptions for each scene. No image backend or model is configured in this initial Phase 4 slice.
+
 ## Planned boundaries
 
-Introduce character and scene generation, speech, subtitles, animation and rendering in their respective phases. Use approved plans for downstream generation. Keep credentials outside SQLite. Add schema migrations before modifying existing tables.
+Add approved local image generation and image asset persistence after selecting and approving a specific model. Introduce speech, subtitles, animation and rendering in their respective phases. Use approved plans for downstream generation. Keep credentials outside SQLite. Add schema migrations before modifying existing tables.

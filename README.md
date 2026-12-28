@@ -1,6 +1,6 @@
 # Katha AI Studio
 
-Windows desktop workspace for preparing illustrated stories. Phase 3 includes offline OCR, project management, manual editing and AI story planning. Artwork, voices and video export are planned.
+Windows desktop workspace for preparing illustrated stories. Phase 4 has begun with offline art direction, character descriptions and reusable scene prompts. Image generation, voices and video export are not yet available.
 
 ## Launch
 
@@ -43,7 +43,7 @@ PySide6 6.9.3 provides Qt, Pillow 12.2.0 decodes photos and pytest 8.4.2 runs te
 2. Use **Add photos** or drag local JPG, JPEG and PNG files into the open project. Select a page to preview, move or remove it. A failed import adds none of that batch.
 3. In **Story Editor**, type or paste Unicode text, or select **Extract all pages**. Auto reads all three languages and suggests one using script and common words. For short, mixed or ambiguous text, select the language in the header and choose **Project language** in the OCR menu. For best results use sharp, upright, evenly lit photos. Use material you own or have permission to use.
 4. Press **Ctrl+S** to save all changes. Double-click a project on Dashboard or My Projects to resume. Duplicate creates an independent editable copy.
-5. Switch themes in Settings. Disabled sections are planned features.
+5. Use **Characters** and **Scenes** to set an illustration style, maintain reusable character appearance descriptions and compose scene prompts from the storyboard. Save with Ctrl+S. Voice and Video Studio are planned.
 
 Review and correct the OCR draft before applying it. **Append to story** keeps existing text. **Replace story** supports Undo. **Cancel** leaves your story untouched. Recognition cancellation takes effect between pages. Save photos before OCR to enable automatic reuse of completed pages on retry. Save again after accepting edits.
 
@@ -83,6 +83,12 @@ If using a pip-based environment without uv, replace `./.bootstrap/bin/uv.exe pi
 Only choose this option if you intend to send your story and targets to a trusted provider. It needs internet, an HTTPS host supporting JSON mode on POST /v1/chat/completions and an API key. Set the process variables in .env.example before launch. Use a hostname without a scheme or path, a model name and current input and output prices in USD per million tokens. Enter the key in the masked dialog for each authorized call. No key is saved by the app.
 
 The estimate uses UTF-8 input bytes plus overhead and a maximum of 3,072 output tokens at the rates you supply. It is approximate and excludes extra provider fees. Confirm the displayed destination and estimate before proceeding. If interrupted, check provider billing before approving a retry. Results and edited drafts are stored in the unencrypted local database. Cloud integration has no automatic retries.
+
+## Character and scene art
+
+The Phase 4 workspace currently saves illustration styles, character appearance descriptions and scene prompt overrides with each project. **Add storyboard characters** copies names from Story Director. **Compose consistent prompt** combines the chosen style, character descriptions and the selected scene direction; **Copy prompt** places it on the clipboard. Scene prompt overrides follow their storyboard scene when scenes are reordered.
+
+This is art-direction groundwork only: it does not generate or import images. The selected next direction is a local image model, but no model has been chosen or downloaded and no image-model packages are installed. Image generation will remain unavailable until a specific model and download are approved. Local generation may require a large download, significant memory and slow CPU inference; it requires no paid call once installed.
 
 ## Verification
 

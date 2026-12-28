@@ -10,6 +10,9 @@ class Database:
                 CREATE TABLE IF NOT EXISTS story_plans(
                     project INTEGER PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
                     draft TEXT NOT NULL);
+                CREATE TABLE IF NOT EXISTS artwork_plans(
+                    project INTEGER PRIMARY KEY REFERENCES projects(id) ON DELETE CASCADE,
+                    draft TEXT NOT NULL);
                 CREATE TABLE IF NOT EXISTS director_jobs(
                     key TEXT PRIMARY KEY, result TEXT);
                 CREATE TABLE IF NOT EXISTS youtube_plans(

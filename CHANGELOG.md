@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.0 — 2026-12-28
+
+Started Phase 4 with a local art-direction workspace: saved visual styles, reusable character appearance descriptions, storyboard-linked scene prompt overrides and consistent prompt composition. Image generation is not included pending approval of a specific local model and download.
+
 ## 0.3.0 — 2026-12-26
 
 Added Story Director with local CPU inference, offline extraction, optional cloud review, scene timing, editable storyboards, source comparison, approvals, title transfer and SQLite result caching.
